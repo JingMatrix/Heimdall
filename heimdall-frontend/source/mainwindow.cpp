@@ -204,7 +204,7 @@ bool MainWindow::IsArchive(QString path)
 
 QString MainWindow::PromptFileSelection(const QString& caption, const QString& filter)
 {
-	QString path = QFileDialog::getOpenFileName(this, caption, lastDirectory, filter);
+	QString path = QFileDialog::getOpenFileName(this, caption, lastDirectory, filter, nullptr, QFileDialog::DontUseNativeDialog);
 
 	if (path != "")
 		lastDirectory = path.left(path.lastIndexOf('/') + 1);
@@ -214,7 +214,7 @@ QString MainWindow::PromptFileSelection(const QString& caption, const QString& f
 
 QString MainWindow::PromptFileCreation(const QString& caption, const QString& filter)
 {
-	QString path = QFileDialog::getSaveFileName(this, caption, lastDirectory, filter);
+	QString path = QFileDialog::getSaveFileName(this, caption, lastDirectory, filter, nullptr, QFileDialog::DontUseNativeDialog);
 
 	if (path != "")
 		lastDirectory = path.left(path.lastIndexOf('/') + 1);
